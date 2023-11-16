@@ -8,17 +8,88 @@
  *
  * @author ccslearner
  */
+import java.sql.*;
+package footballApp;
 
 public class Profiles {
     //Insert fields
     private int profileId;
     private String firstName;
     private String lastName;
-    private Date birthDate;
+    private java.sql.Date birthDate;
     private String nationality;
            
             
     //Insert Constructors
+    public Profiles(String firstName, String lastName, java.sql.Date birthDate, String nationality) {
+        try{
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.birthDate = birthDate;
+            this.nationality = nationality;
+        } catch (Exception e){
+            System.out.println("ERROR");
+        }
+    }
     
-    //Insert files
+    public int register_profile() {
+        try{
+            Connection conn;
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            System.out.println("Connection SUCCESS!");
+            
+            PreparedStatement stmt = conn.prepareStatement("SELECT MAX(profileId) + 1 AS newId FROM profiles");
+
+            ResultSet rst = stmt.executeQuery();
+
+            while (rst.next()){
+               this.profileId = rst.getInt("newId");
+            }
+            
+            stmt = conn.prepareStatement("INSERT INTO profiles VALUE(?,?,?,?,?)");
+            stmt.setInt(1,this.profileId);
+            stmt.setString(2,this.firstName);
+            stmt.setString(3,this.lastName);
+            stmt.setDate(4,this.birthDate);
+            stmt.setString(5,this.nationality);
+            
+            stmt.executeUpdate();
+            stmt.close();
+            conn.close();
+            return 1;
+            
+        } catch (Exception e){
+            System.out.println("Error!");
+            return 0;
+        }
+    }
+    
+    public static void main (String args[]){
+        Date sqlDate = Date.valueOf("2023-04-05");
+        Profiles p = new Profiles("Hans", "Lumagui",sqlDate,"DZA");
+        p.register_profile();
+    }
+
+    public java.sql.Date getBirthDate() {
+        return birthDate;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getNationality() {
+        return nationality;
+    }
+
+    public int getProfileId() {
+        return profileId;
+    }
+    
+    
+    
 }
