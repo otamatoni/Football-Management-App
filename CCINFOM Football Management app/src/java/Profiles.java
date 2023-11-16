@@ -10,5 +10,15 @@
  */
 
 public class Profiles {
+    //Insert fields
+    private int profileId;
+    private String firstName;
+    private String lastName;
+    private Date birthDate;
+    private String nationality;
+           
+            
+    //Insert Constructors
     
+    //Insert files
 }
