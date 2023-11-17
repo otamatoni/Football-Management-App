@@ -20,7 +20,9 @@ public class Profiles {
     private java.sql.Date birthDate;
     private String nationality;
            
-            
+    public Profiles(){
+        
+    }
     //Insert Constructors
     public Profiles(String firstName, String lastName, java.sql.Date birthDate, String nationality) {
         try{
@@ -84,6 +86,23 @@ public class Profiles {
     public int getProfileId() {
         return profileId;
     }
+
+    public void setBirthDate(Date birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setNationality(String nationality) {
+        this.nationality = nationality;
+    }
+
     
     
     
