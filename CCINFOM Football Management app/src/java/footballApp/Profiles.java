@@ -3,13 +3,14 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+package footballApp;
 
 /**
  *
  * @author ccslearner
  */
 import java.sql.*;
-package footballApp;
+
 
 public class Profiles {
     //Insert fields
@@ -63,12 +64,6 @@ public class Profiles {
             return 0;
         }
     }
-    
-    public static void main (String args[]){
-        Date sqlDate = Date.valueOf("2023-04-05");
-        Profiles p = new Profiles("Hans", "Lumagui",sqlDate,"DZA");
-        p.register_profile();
-    }
 
     public java.sql.Date getBirthDate() {
         return birthDate;
@@ -93,3 +88,4 @@ public class Profiles {
     
     
 }
+
