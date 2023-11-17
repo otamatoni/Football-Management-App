@@ -76,9 +76,11 @@
        
         
         <% if (status == 1){%>
-        <h1>Registering Successful</h1>
+        <h1>Registering Successful</h1><br>
+        <a href = "index.html"><button type="button">Back</button></a>
         <% }else{ %> 
-        <h1>Registering Failed</h1>
+        <h1>Registering Failed</h1><br>
+        <a href = "index.html"><button type="button">Back</button></a>
         <% }%> 
     </body>
 </html>

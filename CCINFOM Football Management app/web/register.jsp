@@ -40,6 +40,7 @@
         </select><br><br><br>
             
             <input type ="submit" value ="Submit">
+            <a href = "index.html"><button type="button">Back</button></a>
         </form>
     </body>
 </html>
