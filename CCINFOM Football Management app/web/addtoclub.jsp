@@ -22,13 +22,7 @@
         java.sql.Date date = new java.sql.Date(System.currentTimeMillis());
         String contractStart_str = date.toString();
 
-        PreparedStatement stmt = conn.prepareStatement("SELECT MAX(contractId) + 1 as contract_id FROM contracts");
-        ResultSet rst = stmt.executeQuery();
-
-        while (rst.next()) {
-            contractId = rst.getInt("contract_id");
-        }
-
+        
         LocalDate a = LocalDate.parse(contractStart_str);
         LocalDate b = LocalDate.parse(contractEnd_str);
         
@@ -48,10 +42,27 @@
         c.setDateStart(contractStart);
         c.setDateEnd(contractEnd);
         c.setSalary(sal);
-
         String val = c.createContract();
+        
+        PreparedStatement stmt = conn.prepareStatement("SELECT MAX(contractId) as contract_id FROM contracts");
+        ResultSet rst = stmt.executeQuery();
 
-        if (val.equals("Create Contract Success!")) {
+        while (rst.next()) {
+            contractId = rst.getInt("contract_id");
+        }
+
+        
+        Career car = new Career();
+        car.setPlayerId(Integer.parseInt(player_id));
+        car.setClubId(Integer.parseInt(club_id));
+        car.setLatestContractId(contractId);
+        car.setAppearances(0);
+        car.setGoals(0);
+        car.setAssists(0);
+        car.createCareer();
+        
+
+        if (val.equals("Success!")) {
     %>
             <h1>Contract Created Successfully!</h1>
     <%
@@ -75,7 +86,8 @@
         <h1>Error: <%= errorMessage %></h1>
     <%
     }
-
+    
+    
     
 
 
