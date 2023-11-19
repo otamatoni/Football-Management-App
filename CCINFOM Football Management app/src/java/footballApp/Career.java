@@ -34,9 +34,6 @@ public class Career {
       this.assists = assists;
    }
    
-   public Career(){
-
-    }
    public int createCareer() {
       try{
          Connection connection;
@@ -98,7 +95,6 @@ public class Career {
    public int getAssists() {
          return assists;
    }
-<<<<<<< HEAD:CCINFOM Football Management app/src/java/Careers.java
 
    // Setters
    public void setCareerId(int careerId) {
@@ -129,6 +125,3 @@ public class Career {
       this.assists = assists;
    }
 }
-=======
-}
->>>>>>> 9aa3e678675ac5b470150b11568ccf9a1039fb4f:CCINFOM Football Management app/src/java/footballApp/Career.java
