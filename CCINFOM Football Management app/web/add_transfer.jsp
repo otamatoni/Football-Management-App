@@ -15,10 +15,10 @@
     </head>
     <body>
         <h1> Add Transfer</h1>
-        <form name="addTransferForm" action="add_transfer_processing.jsp" onsubmit=" method="POST">
+        <form name="addTransferForm" action="add_transfer_processing.jsp" method="POST">
             <jsp:useBean id="T" class="footballApp.Transfers" scope="session"/>
             
-            <label for="acqId">Acquisition Id:</label>
+            <label for="acqId">Transfer Id:</label>
             <input type="number" id="acqId" name="acqId" step="1" min="0" required><br>
             
             <label for="pname">Player name: </label>

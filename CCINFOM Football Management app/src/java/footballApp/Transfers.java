@@ -66,9 +66,9 @@ public class Transfers {
             // 4. Prepare our INSERT Statement
             PreparedStatement pstmt;
             if (flag == 1)
-                pstmt = conn.prepareStatement("SELECT t.acquisitionId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId;");
+                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId;");
             else {
-                pstmt = conn.prepareStatement("SELECT t.acquisitionId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId WHERE t.playerId=?;");
+                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId WHERE t.playerId=?;");
                 pstmt.setInt(1, playerId);
             }
             // 6. Execute the SQL Statement
@@ -76,7 +76,7 @@ public class Transfers {
             
             // 7. Get the results
             while (rs.next()) {
-                acqIds.add(rs.getInt("acquisitionId"));
+                acqIds.add(rs.getInt("transferId"));
                 profileIds.add(rs.getInt("profileId"));
                 playerNames.add(rs.getString("name"));
                 clubNames.add(rs.getString("buyerName"));
@@ -176,7 +176,7 @@ public class Transfers {
                 if (result.equals("False")) return 2;
             }
             
-            pstmt = conn.prepareStatement("SELECT MAX(acquisitionId) AS latestId FROM transfers");
+            pstmt = conn.prepareStatement("SELECT MAX(transferId) AS latestId FROM transfers");
             // 5. Supply the statement with values
             // 6. Execute the SQL Statement
             rs = pstmt.executeQuery();   

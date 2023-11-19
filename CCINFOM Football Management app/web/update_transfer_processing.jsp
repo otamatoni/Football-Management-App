@@ -26,7 +26,7 @@
             // Establish connection
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
 
-            String query = "UPDATE transfers SET playerId=?, buyerId=?, sellerId=?, amount=?, acquisitionDate=? WHERE acquisitionId=?";
+            String query = "UPDATE transfers SET playerId=?, buyerId=?, sellerId=?, amount=?, acquisitionDate=? WHERE transferId=?";
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setInt(1, pId);
             pstmt.setInt(2, bId);
