@@ -9,6 +9,10 @@ public class Career {
    private int appearances;
    private int goals;
    private int assists;
+   
+   public Career() {
+
+   }
 
    public Career(int careerId, int playerId, int clubId, int latestContractId, int appearances, int goals, int assists) {
       this.careerId = careerId;
@@ -53,18 +57,7 @@ public class Career {
       }
    }
 
-   public double calculateGoalRatio() {
-      if (appearances == 0) return 0.0; // Avoid division by zero
-      
-      return (double) goals / appearances;
-   }
-
-   public double calculateAssistRatio() {
-      if (appearances == 0) return 0.0; // Avoid division by zero
-      
-      return (double) assists / appearances;
-   }
-
+   // Getters
    public int getCareerId() {
       return careerId;
    }
@@ -91,5 +84,34 @@ public class Career {
 
    public int getAssists() {
          return assists;
+   }
+
+   // Setters
+   public void setCareerId(int careerId) {
+      this.careerId = careerId;
+   }
+
+   public void setPlayerId(int playerId) {
+      this.playerId = playerId;
+   }
+
+   public void setClubId(int clubId) {
+      this.clubId = clubId;
+   }
+
+   public void setLatestContractId(int latestContractId) {
+      this.latestContractId = latestContractId;
+   }
+
+   public void setAppearances(int appearances) {
+      this.appearances = appearances;
+   }
+
+   public void setGoals(int goals) {
+      this.goals = goals;
+   }
+
+   public void setAssists(int assists) {
+      this.assists = assists;
    }
 }
