@@ -49,6 +49,10 @@ public class Profiles {
                this.profileId = rst.getInt("newId");
             }
             
+            if(this.firstName == "" || this.lastName == "" || this.birthDate == null || this.nationality == ""){
+                return 0;
+            }
+            
             stmt = conn.prepareStatement("INSERT INTO profiles VALUE(?,?,?,?,?)");
             stmt.setInt(1,this.profileId);
             stmt.setString(2,this.firstName);

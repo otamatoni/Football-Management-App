@@ -27,25 +27,25 @@
             
             if (profile_ids == null || profiles_firstName == null || profiles_lastName == null || birth_date == null || country == null) {
             out.println("<h1>Please provide all necessary information!</h1>");
-            } 
-            
-            String sql = "UPDATE profiles SET firstName=?, lastName=?, birthdate=?, nationality=? WHERE profileId=?";
-            pstmt = conn.prepareStatement(sql);
-
-            pstmt.setString(1, profiles_firstName);
-            pstmt.setString(2, profiles_lastName);
-            pstmt.setString(3, birth_date);
-            pstmt.setString(4, country);
-            pstmt.setString(5, profile_ids);
-
-            int rowsAffected = pstmt.executeUpdate();
-
-            if (rowsAffected > 0) {
-                out.println("<h1>Player information updated successfully!</h1>");
             } else {
-                out.println("<h1>No records updated, Missing Information or Error!</h1>");
-            }
+            
+                String sql = "UPDATE profiles SET firstName=?, lastName=?, birthdate=?, nationality=? WHERE profileId=?";
+                pstmt = conn.prepareStatement(sql);
 
+                pstmt.setString(1, profiles_firstName);
+                pstmt.setString(2, profiles_lastName);
+                pstmt.setString(3, birth_date);
+                pstmt.setString(4, country);
+                pstmt.setString(5, profile_ids);
+
+                int rowsAffected = pstmt.executeUpdate();
+
+                if (rowsAffected > 0) {
+                    out.println("<h1>Player information updated successfully!</h1>");
+                } else {
+                    out.println("<h1>No records updated, Missing Information or Error!</h1>");
+                }
+            }
             conn.close();
         } catch (SQLException e) {
             // Handle any SQL errors
