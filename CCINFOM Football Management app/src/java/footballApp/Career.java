@@ -1,5 +1,15 @@
-import java.sql.*;
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
 package footballApp;
+
+/**
+ *
+ * @author ccslearner
+ */
+import java.sql.*;
 
 public class Career {
    private int careerId;
@@ -23,7 +33,10 @@ public class Career {
       this.goals = goals;
       this.assists = assists;
    }
+   
+   public Career(){
 
+    }
    public int createCareer() {
       try{
          Connection connection;
@@ -85,6 +98,7 @@ public class Career {
    public int getAssists() {
          return assists;
    }
+<<<<<<< HEAD:CCINFOM Football Management app/src/java/Careers.java
 
    // Setters
    public void setCareerId(int careerId) {
@@ -115,3 +129,6 @@ public class Career {
       this.assists = assists;
    }
 }
+=======
+}
+>>>>>>> 9aa3e678675ac5b470150b11568ccf9a1039fb4f:CCINFOM Football Management app/src/java/footballApp/Career.java

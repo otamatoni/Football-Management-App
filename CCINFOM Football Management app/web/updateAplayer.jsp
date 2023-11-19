@@ -14,6 +14,8 @@
     </head>
     <body>
         <% 
+            int rowsAffected = 0;
+            Helpers h = new Helpers();
             String profile_ids = request.getParameter("player_id");
             String profiles_firstName = request.getParameter("prof_FN_reg");
             String profiles_lastName = request.getParameter("prof_LN_reg");
@@ -21,12 +23,11 @@
             String country = request.getParameter("prof_nat_up");
             
              PreparedStatement pstmt = null;
-  
+   
         try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678")) {
-            
-            
-            if (profile_ids == null || profiles_firstName == null || profiles_lastName == null || birth_date == null || country == null) {
-            out.println("<h1>Please provide all necessary information!</h1>");
+
+            if (profile_ids == "" || !h.isValidName(profiles_firstName)|| !h.isValidName(profiles_lastName) || !h.isValidDate(birth_date)|| country == "") {
+            out.println("<h1>Invalid Information (Information is either incomplete or invalid)!</h1>");
             } else {
             
                 String sql = "UPDATE profiles SET firstName=?, lastName=?, birthdate=?, nationality=? WHERE profileId=?";
@@ -38,16 +39,15 @@
                 pstmt.setString(4, country);
                 pstmt.setString(5, profile_ids);
 
-                int rowsAffected = pstmt.executeUpdate();
-
+                rowsAffected = pstmt.executeUpdate();
+            }
                 if (rowsAffected > 0) {
                     out.println("<h1>Player information updated successfully!</h1>");
                 } else {
-                    out.println("<h1>No records updated, Missing Information or Error!</h1>");
+                    out.println("<h1>No records updated, Missing Information or Error!</h1>");                   
                 }
-            }
-            conn.close();
-        } catch (SQLException e) {
+                conn.close();
+            } catch (SQLException e) {
             // Handle any SQL errors
             e.printStackTrace();
         }
