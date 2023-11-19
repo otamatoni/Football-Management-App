@@ -3,13 +3,14 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+package footballApp;
 
 /**
  *
  * @author ccslearner
  */
 import java.sql.*;
-package footballApp;
+
 
 public class Profiles {
     //Insert fields
@@ -19,7 +20,9 @@ public class Profiles {
     private java.sql.Date birthDate;
     private String nationality;
            
-            
+    public Profiles(){
+        
+    }
     //Insert Constructors
     public Profiles(String firstName, String lastName, java.sql.Date birthDate, String nationality) {
         try{
@@ -46,6 +49,10 @@ public class Profiles {
                this.profileId = rst.getInt("newId");
             }
             
+            if(this.firstName == "" || this.lastName == "" || this.birthDate == null || this.nationality == ""){
+                return 0;
+            }
+            
             stmt = conn.prepareStatement("INSERT INTO profiles VALUE(?,?,?,?,?)");
             stmt.setInt(1,this.profileId);
             stmt.setString(2,this.firstName);
@@ -62,12 +69,6 @@ public class Profiles {
             System.out.println("Error!");
             return 0;
         }
-    }
-    
-    public static void main (String args[]){
-        Date sqlDate = Date.valueOf("2023-04-05");
-        Profiles p = new Profiles("Hans", "Lumagui",sqlDate,"DZA");
-        p.register_profile();
     }
 
     public java.sql.Date getBirthDate() {
@@ -89,7 +90,25 @@ public class Profiles {
     public int getProfileId() {
         return profileId;
     }
+
+    public void setBirthDate(Date birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setNationality(String nationality) {
+        this.nationality = nationality;
+    }
+
     
     
     
 }
+
