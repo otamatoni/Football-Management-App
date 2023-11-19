@@ -64,8 +64,7 @@
                 e.printStackTrace();
                 // You might want to handle this exception accordingly
             }
-        }
-            
+        }   
             A.setFirstName(v_first_name);
             A.setLastName(v_last_name);
             A.setBirthDate(sqlDate);

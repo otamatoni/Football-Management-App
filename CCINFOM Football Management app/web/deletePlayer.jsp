@@ -18,7 +18,7 @@
         <form action = "deleteAplayer.jsp" method = "GET">
         <h3>Select a player to delete: </h3>
         <select id = "prof_to_delete" name = "prof_to_delete">
-            <option>nationalities</option>
+            <option>Profiles</option>
             <%
                 try{
                     Class.forName("com.mysql.jdbc.Driver");
@@ -36,8 +36,10 @@
                         %>
                         <option value = "<%= profiles_ids%>"><%=concatenatedString%></option>
                         <%
-
                     }
+                    con.close();
+                    st.close();
+                    rs.close();
                 } catch (Exception e){
                     
                 }
