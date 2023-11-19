@@ -21,7 +21,7 @@
             Player Last Name:<input type = "text" id ="prof_LN_reg" name = "prof_LN_reg"><br>
             Player Birth Date:<input type = "date" id ="prof_BD_reg" name = "prof_BD_reg"><br>
             <select id = "prof_nat_up" name = "prof_nat_up">
-            <option>nationalities</option>
+            <option value="" disabled selected>Select Nationality</option>
             <%
                 try{
                     Class.forName("com.mysql.jdbc.Driver");

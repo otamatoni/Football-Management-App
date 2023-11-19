@@ -18,7 +18,7 @@
         <form action = "refactorPlayerValues.jsp" method = "GET">
         <h3>Select a profile to update: </h3>
         <select id = "prof_to_update" name = "prof_to_update">
-            <option>Profiles</option>
+            <option value="" disabled selected>Select Profile</option>
             <%
                 try{
                     Class.forName("com.mysql.jdbc.Driver");

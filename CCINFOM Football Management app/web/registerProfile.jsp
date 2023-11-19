@@ -17,7 +17,8 @@
         
         <jsp:useBean id = "A" class = "footballApp.Profiles" scope = "session"/>
         <%  //Receive Value from register.html
-            System.out.println("ghello");
+            int valid = 1;
+            int status = 0;
             String v_first_name = request.getParameter("prof_FN_reg");
             String v_last_name = request.getParameter("prof_LN_reg");
             String v_birth_day = request.getParameter("prof_BD_reg");
@@ -42,6 +43,7 @@
                 System.out.println("Country Code: " + countryCode);
             } else {
                 System.out.println("Country not found");
+                valid = 0;
             }
 
             // Close the ResultSet, PreparedStatement, and Connection
@@ -56,25 +58,30 @@
         if (v_birth_day != null && !v_birth_day.isEmpty()) {
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-                // Ensure that the parse operation is performed only if v_birth_day is not null and not empty
+                
                 java.util.Date utilDate = sdf.parse(v_birth_day);
                 sqlDate = new java.sql.Date(utilDate.getTime());
             } catch (java.text.ParseException e) {
-                // Handle ParseException if the date format doesn't match
+                
                 e.printStackTrace();
-                // You might want to handle this exception accordingly
+                valid = 0;
+                
             }
         }   
+        Helpers h = new Helpers();
+        if (!h.isValidDate(v_birth_day) || !h.isValidName(v_first_name) || !h.isValidName(v_last_name)){
+            valid = 0;
+        }
+       
+        if (valid != 0){
             A.setFirstName(v_first_name);
             A.setLastName(v_last_name);
             A.setBirthDate(sqlDate);
             A.setNationality(countryCode);
-            int status = A.register_profile();      
-        %>
-        
-       
-        
-        <% if (status == 1){%>
+            status = A.register_profile();     
+        }
+         
+        if (status == 1){%>
         <h1>Registering Successful</h1><br>
         <a href = "index.html"><button type="button">Back</button></a>
         <% }else{ %> 
