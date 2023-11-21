@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="update_contract.jsp">
-            <jsp:useBean id="contractList" class="footballManagement.Contracts" scope="session"/>
+            <jsp:useBean id="contractList" class="footballApp.Contracts" scope="session"/>
             ID of Contract to Update: <select id="contractId" name="contractId" value="">
                 <%
                     contractList.getContractIds();
