@@ -73,7 +73,7 @@
             <input type="date" id="acqdate" name="acqdate" required> <br>
             
             <label for="salary">Salary of player: </label>
-            <input type="number" id="salary" name="salary" min="0" required><br>
+            <input type="number" id="salary" name="salary" min="0" step="0.01" required><br>
             
             <label for="startdate">Contract start date:  </label>
             <input type="date" id="startdate" name="startdate" required><br>
