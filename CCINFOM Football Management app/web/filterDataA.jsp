@@ -19,7 +19,7 @@
                 StringBuilder q = new StringBuilder("SELECT * FROM profiles WHERE 1=1");
 
                 if (selectedFilter.equals("a") && filterYear != null && !filterYear.isEmpty()) {
-                    q.append(" AND YEAR(birthdate) LIKE ?;");
+                    q.append(" AND YEAR(birthDate) = ?");
                 } else if (selectedFilter.equals("b") && filterNationality != null && !filterNationality.isEmpty()) {
                     q.append(" AND nationality = ?");
                 }
@@ -43,6 +43,7 @@
             <th>Last Name</th>
             <th>Birth Date</th>
             <th>Nationality</th>
+            <th>Status</th>
         </tr>
 
         <% while (rs.next()) { %>
@@ -52,6 +53,17 @@
             <td><%= rs.getString("lastName") %></td>
             <td><%= rs.getDate("birthDate") %></td>
             <td><%= rs.getString("nationality") %></td>
+            <td>
+                <% 
+                    String profiles_active;
+                    if(rs.getInt("isDeleted") == 1){
+                        profiles_active = "Deleted";
+                    } else {
+                        profiles_active = "Undeleted";
+                    }
+                    out.print(profiles_active);
+                %>
+            </td>
         </tr>
         <% } %>
     </table>
@@ -66,6 +78,6 @@
             }
         }
     %>
-
+<a href = "index.html"><button type="button">Back</button></a>
 </body>
 </html>

@@ -24,11 +24,12 @@
         String profiles_nationality = "";
         String country_name = "";
         String birth_date = "";
+        String profiles_active = "";
         try {
             // Establish connection
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
             
-            String q = "SELECT profileId, firstName, lastName, birthdate, nationality FROM profiles WHERE profileId = ?";
+            String q = "SELECT * FROM profiles WHERE profileId = ?";
             
             PreparedStatement st = conn.prepareStatement(q);
             st.setString(1, res);
@@ -40,6 +41,12 @@
                 profiles_lastName = rs.getString("lastName");
                 profiles_birthdate = rs.getDate("birthdate");
                 profiles_nationality = rs.getString("nationality");
+                
+                if(rs.getInt("isDeleted") == 1){
+                    profiles_active = "Deleted";
+                } else {
+                profiles_active = "Not Deleted";
+                }
             }
             
             q = "SELECT countryName FROM countries WHERE countryCode = ?";
@@ -68,6 +75,7 @@
         <h1>Last Name: </h1><p><%= profiles_lastName %></p>
         <h1>Birth date: </h1><p><%= birth_date %></p>
         <h1>Nationality: </h1><p><%= country_name %></p>
+        <h1>Is Deleted: </h1><p><%= profiles_active %></p>
     <% } else { %>
         <h1>No data found for the given profile ID.</h1>
     <% } %>
