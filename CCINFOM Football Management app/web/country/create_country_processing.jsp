@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.*, footballManagement.*"%>
+<%@page import="java.util.*, footballApp.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -13,7 +13,7 @@
         <title>Create Country Processing</title>
     </head>
     <body>
-        <jsp:useBean id="countryTentative" class="footballManagement.Countries" scope="session"/>
+        <jsp:useBean id="countryTentative" class="footballApp.Countries" scope="session"/>
         <%
             // Receive values
             String vCountryCode = request.getParameter("countryCode");

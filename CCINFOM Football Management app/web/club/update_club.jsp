@@ -14,8 +14,8 @@
     <body>
         <form action="update_club_processing.jsp">
             
-            <jsp:useBean id="newClub" class="footballManagement.Clubs" scope="session"/>
-            <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
+            <jsp:useBean id="newClub" class="footballApp.Clubs" scope="session"/>
+            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
             <%
             // Receive values
             int vClubId = Integer.parseInt(request.getParameter("clubId"));

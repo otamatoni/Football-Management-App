@@ -12,7 +12,7 @@
         <title>Delete Country Processing</title>
     </head>
     <body>
-        <jsp:useBean id="countryToDelete" class="footballManagement.Countries" scope="session"/>
+        <jsp:useBean id="countryToDelete" class="footballApp.Countries" scope="session"/>
         <%
             // Receive values
             String vCountryCode = request.getParameter("countryCode");
