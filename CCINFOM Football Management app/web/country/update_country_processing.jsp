@@ -12,7 +12,7 @@
         <title>Update Country Processing</title>
     </head>
     <body>
-        <jsp:useBean id="countryTentative" class="footballManagement.Countries" scope="session"/>
+        <jsp:useBean id="countryTentative" class="footballApp.Countries" scope="session"/>
         <%
             // Receive values
             String vOldCountryCode = request.getParameter("countryCode");

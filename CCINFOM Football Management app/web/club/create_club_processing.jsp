@@ -12,8 +12,8 @@
         <title>Create Club Processing</title>
     </head>
     <body>
-        <jsp:useBean id="clubTentative" class="footballManagement.Clubs" scope="session"/>
-        <%@page import="java.util.*, footballManagement.*"%>
+        <jsp:useBean id="clubTentative" class="footballApp.Clubs" scope="session"/>
+        <%@page import="java.util.*, footballApp.*"%>
         <%
             // Receive values
             String vClubName = request.getParameter("clubName");

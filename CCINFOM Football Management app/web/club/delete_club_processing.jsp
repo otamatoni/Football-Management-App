@@ -14,7 +14,7 @@
     <body>
         
         
-        <jsp:useBean id="clubToDelete" class="footballManagement.Clubs" scope="session"/>
+        <jsp:useBean id="clubToDelete" class="footballApp.Clubs" scope="session"/>
         
         
         <%

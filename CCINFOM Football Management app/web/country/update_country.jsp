@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="update_country_processing.jsp">
-            <jsp:useBean id="newCountry" class="footballManagement.Countries" scope="session"/>
+            <jsp:useBean id="newCountry" class="footballApp.Countries" scope="session"/>
             <%
             // Receive values
             String vCountryCode = request.getParameter("countryCode");

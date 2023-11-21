@@ -81,10 +81,11 @@ public class Clubs {
                 this.clubId = rst.getInt("nextId");
             }
 
-            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry) VALUE (?, ?, ?)");
+            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry, isDeleted) VALUE (?, ?, ?, ?)");
             ps.setInt(1, this.clubId);
             ps.setString(2, this.clubName);
             ps.setString(3, this.hostCountry);
+            ps.setBoolean(4, false);
 
             ps.executeUpdate();
 
@@ -105,6 +106,40 @@ public class Clubs {
             // System.out.println("Connection successful.");
             
             PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode");
+            
+            ResultSet rst = ps.executeQuery();
+            
+            this.clubIdList.clear();
+            this.clubNameList.clear();
+            this.hostCountryNameList.clear();
+            
+            while(rst.next()) {
+                this.clubId = rst.getInt("clubId");
+                this.clubName = rst.getString("clubName");
+                this.hostCountryName = rst.getString("countryName");
+                
+                this.clubIdList.add(this.clubId);
+                this.clubNameList.add(this.clubName);
+                this.hostCountryNameList.add(this.hostCountryName);
+            }
+            
+            ps.close();
+            conn.close();
+        }
+        
+        catch (Exception e){
+            
+        }
+    }
+    
+    public void getClubsWhereCountryCode (String countryCode) {
+        try {
+            Connection conn;
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // System.out.println("Connection successful.");
+            
+            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode WHERE c.hostCountry = ?");
+            ps.setString(1, countryCode);
             
             ResultSet rst = ps.executeQuery();
             

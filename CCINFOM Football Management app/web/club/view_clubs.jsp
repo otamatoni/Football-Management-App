@@ -12,7 +12,7 @@
         <title>View Clubs</title>
     </head>
     <body>
-        <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+        <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
         <table border="1" cellpadding="5" cellspacing="3">
             <tr>
                 <th>Club Id</th>

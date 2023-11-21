@@ -12,7 +12,7 @@
         <title>View Countries</title>
     </head>
     <body>
-        <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
+        <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
         <table border="1" cellpadding="5" cellspacing="3">
             <tr>
                 <th>Country Code</th>

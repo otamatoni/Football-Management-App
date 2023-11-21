@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="delete_country_processing.jsp">
-            <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
+            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
             Name of Country to Delete: <select id="countryCode" name="countryCode" value="">
                 <%
                     countryList.getCountries();

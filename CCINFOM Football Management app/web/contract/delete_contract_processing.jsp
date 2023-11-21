@@ -12,13 +12,13 @@
         <title>Delete Contract Processing</title>
     </head>
     <body>
-        <jsp:useBean id="contractToDelete" class="footballManagement.Contracts" scope="session"/>
+        <jsp:useBean id="contractToDelete" class="footballApp.Contracts" scope="session"/>
         
         
         <%
             // Receive values
             int vContractId = Integer.parseInt(request.getParameter("contractId"));
-            contractToDelete.setClubId(vContractId);
+            contractToDelete.setContractId(vContractId);
             String status = contractToDelete.deleteContract();
             
             if (status != "Delete Contract Success!") {

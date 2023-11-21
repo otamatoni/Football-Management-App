@@ -15,7 +15,7 @@
         <form action="update_club.jsp">
             
             
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
             
