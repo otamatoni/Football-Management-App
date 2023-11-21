@@ -8,14 +8,27 @@
 <!DOCTYPE html>
 <html>
     <head>
-        
+        <script>
+            function validateForm() {
+                var buyer = document.forms["addTransferForm"]["bname"].value;
+                var seller = document.forms["addTransferForm"]["sname"].value;
+             
+
+              if (buyer == seller){
+                  alert("Buyer must not be the same as the seller");
+                  return false;
+              }
+              
+         
+            }
+        </script>
         
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Add Transfer</title>
     </head>
     <body>
         <h1> Add Transfer</h1>
-        <form name="addTransferForm" action="add_transfer_processing.jsp" method="POST">
+        <form name="addTransferForm" action="add_transfer_processing.jsp" onsubmit="return validateForm()" method="POST">
             <jsp:useBean id="T" class="footballApp.Transfers" scope="session"/>
             
             <label for="acqId">Transfer Id:</label>
