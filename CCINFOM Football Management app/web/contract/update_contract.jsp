@@ -15,9 +15,9 @@ clubList.getClubNameList().get(clubList.getClubIdList().indexOf(newContract.getC
         <title>Update Contract</title>
     </head>
     <body>
-        <jsp:useBean id="playerList" class="footballManagement.Profiles" scope="session" />
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
-            <jsp:useBean id="newContract" class="footballManagement.Contracts" scope="session"/>
+        <jsp:useBean id="playerList" class="footballApp.Profiles" scope="session" />
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
+            <jsp:useBean id="newContract" class="footballApp.Contracts" scope="session"/>
             <form action="update_contract_processing.jsp">
         <%  int vContractId = Integer.parseInt(request.getParameter("contractId"));
             newContract.setContractId(vContractId);
