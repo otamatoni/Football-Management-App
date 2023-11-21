@@ -18,7 +18,7 @@
         <%
             // Receive values
             int vContractId = Integer.parseInt(request.getParameter("contractId"));
-            contractToDelete.setClubId(vContractId);
+            contractToDelete.setContractId(vContractId);
             String status = contractToDelete.deleteContract();
             
             if (status != "Delete Contract Success!") {
