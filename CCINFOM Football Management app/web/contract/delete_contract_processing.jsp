@@ -12,7 +12,7 @@
         <title>Delete Contract Processing</title>
     </head>
     <body>
-        <jsp:useBean id="contractToDelete" class="footballManagement.Contracts" scope="session"/>
+        <jsp:useBean id="contractToDelete" class="footballApp.Contracts" scope="session"/>
         
         
         <%
