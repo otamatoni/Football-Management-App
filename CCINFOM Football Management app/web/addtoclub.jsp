@@ -62,7 +62,7 @@
         car.createCareer();
         
 
-        if (val.equals("Success!")) {
+        if (val.equals("Create Contract Success!")) {
     %>
             <h1>Contract Created Successfully!</h1>
     <%
