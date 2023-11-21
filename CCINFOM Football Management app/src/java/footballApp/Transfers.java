@@ -23,6 +23,7 @@ public class Transfers {
     private ArrayList<String> sellerNames = new ArrayList<>();
     private ArrayList<String> amountsFormatted = new ArrayList<>();
     private ArrayList<String> acqDates = new ArrayList<>();
+    private ArrayList<Integer> sellerIds = new ArrayList<>();
     
     public static void main (String args[]){
         
@@ -51,6 +52,7 @@ public class Transfers {
             sellerNames.clear();
             amountsFormatted.clear();
             acqDates.clear();
+            sellerIds.clear();
     }
     
     public int getTransferData(int flag){
@@ -124,6 +126,37 @@ public class Transfers {
         }           
     }
     
+    public int getSellerData(){
+        try {
+            clearData();
+            // 1. Instantiate a connection variable
+            Connection conn;     
+            // 2. Connect to your DB
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // 3. Indicate a notice of successful connection
+            System.out.println("Connection Successful");
+            // 4. Prepare our INSERT Statement
+            PreparedStatement pstmt = conn.prepareStatement("SELECT c.clubId, c.clubName FROM contracts cr JOIN clubs c ON c.clubId = cr.clubId WHERE playerId = ? GROUP BY clubId, playerId");
+            pstmt.setInt(1, playerId);
+            // 5. Supply the statement with values
+            // 6. Execute the SQL Statement
+            ResultSet rs = pstmt.executeQuery();   
+            
+            // 7. Get the results
+            while (rs.next()) {
+                sellerIds.add(rs.getInt("clubId"));
+                sellerNames.add(rs.getString("clubName"));              
+            }
+            rs.close();
+            pstmt.close();
+            conn.close();
+            return 1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());  
+            return 0;
+        }   
+    }
+    
     public int getClubData(){
       try {
           clearData();
@@ -166,20 +199,10 @@ public class Transfers {
             System.out.println("Connection Successful");
             // 4. Prepare our INSERT Statement
             
-            PreparedStatement pstmt = conn.prepareStatement("SELECT CASE WHEN ? IN (SELECT c.clubid FROM profiles p JOIN careers cr ON p.profileId = cr.playerId JOIN clubs c ON cr.clubId = c.clubId where p.profileid = ?) THEN 'True' ELSE 'False' END AS result;");
-            pstmt.setInt(1, sellerId);
-            pstmt.setInt(2, playerId);
-            
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()){
-                String result = rs.getString("result");
-                if (result.equals("False")) return 2;
-            }
-            
-            pstmt = conn.prepareStatement("SELECT MAX(transferId) AS latestId FROM transfers");
+            PreparedStatement pstmt = conn.prepareStatement("SELECT MAX(transferId) AS latestId FROM transfers");
             // 5. Supply the statement with values
             // 6. Execute the SQL Statement
-            rs = pstmt.executeQuery();   
+            ResultSet rs = pstmt.executeQuery();   
             // 7. Get the results
             int acqId = 0;
             if (rs.next()) {
@@ -317,6 +340,14 @@ public class Transfers {
     
     public Integer getAcqId(){
         return acqId;
+    }
+    
+    public Integer getSellerIdAt(int i){
+        return sellerIds.get(i);
+    }
+    
+    public Integer getSellerLen(){
+        return sellerIds.size();
     }
     
     public Integer getPlayerId(){
