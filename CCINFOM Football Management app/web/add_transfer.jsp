@@ -8,14 +8,27 @@
 <!DOCTYPE html>
 <html>
     <head>
-        
+        <script>
+            function validateForm() {
+                var buyer = document.forms["addTransferForm"]["bname"].value;
+                var seller = document.forms["addTransferForm"]["sname"].value;
+             
+
+              if (buyer == seller){
+                  alert("Buyer must not be the same as the seller");
+                  return false;
+              }
+              
+         
+            }
+        </script>
         
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Add Transfer</title>
     </head>
     <body>
         <h1> Add Transfer</h1>
-        <form name="addTransferForm" action="add_transfer_processing.jsp" method="POST">
+        <form name="addTransferForm" action="add_transfer_processing.jsp" onsubmit="return validateForm()" method="POST">
             <jsp:useBean id="T" class="footballApp.Transfers" scope="session"/>
             
             <label for="acqId">Transfer Id:</label>
@@ -24,7 +37,7 @@
             <label for="pname">Player name: </label>
             <select id="pname" name="pname">
             <%
-                T.getPlayerData();
+                T.getAllPlayerData();
                 for (int i = 0; i < T.getProfileLen(); i++){
             %>
             <option value="<%=T.getProfileIdAt(i)%>"> <%=T.getProfileIdAt(i)%> <%=T.getPlayerNameAt(i)%> </option>
@@ -36,7 +49,7 @@
             <label for="sname">Seller name: </label>
             <select id="sname" name="sname">
             <%
-                T.getClubData();
+                T.getAllClubData();
                 for (int i = 0; i < T.getClubLen(); i++){
             %>
             <option value="<%=T.getClubIdAt(i)%>"> <%=T.getClubIdAt(i)%> <%=T.getClubNameAt(i)%> </option>
@@ -48,7 +61,7 @@
             <label for="bname">Buyer name: </label>        
             <select id="bname" name="bname">
             <%
-                T.getClubData();
+                T.getAllClubData();
                 for (int i = 0; i < T.getClubLen(); i++){
             %>
             <option value="<%=T.getClubIdAt(i)%>"> <%=T.getClubIdAt(i)%> <%=T.getClubNameAt(i)%> </option>

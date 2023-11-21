@@ -15,9 +15,39 @@
    </head>
    <body>
       <h2>Player Performance Report</h2>
-      <form action="player_performance.jsp" method="post">
-         <label for="playerId">Enter Player ID:</label>
-         <input type="text" id="playerId" name="playerId" required>
+      <form action="report1.jsp" method="post">
+          
+          
+          <select id = "playerId" name = "playerId">
+            <option>Profiles</option>
+            <%
+                try{
+                    Class.forName("com.mysql.jdbc.Driver");
+                    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+                    Statement st = con.createStatement();
+                    String q = "SELECT profileId, firstName, lastName From profiles";
+                    ResultSet rs = st.executeQuery(q);
+                    
+                    
+                    while (rs.next()){
+                        String profiles_ids = rs.getString("profileId");
+                        String profiles_firstName = rs.getString("firstName");
+                        String profiles_lastName = rs.getString("lastName");
+                        String concatenatedString = "["+profiles_ids + "] " + profiles_firstName + " " + profiles_lastName;
+                        %>
+                        <option value = "<%= profiles_ids%>"><%=concatenatedString%></option>
+                        <%
+                    }
+                    con.close();
+                    st.close();
+                    rs.close();
+                } catch (Exception e){
+                    
+                }
+                
+            %>
+        </select><br><br><br>
+         
          <button type="submit" name="reportType" value="overall">Overall Performance</button>
          <button type="submit" name="reportType" value="yearly">Yearly Performance</button>
          <button type="submit" name="reportType" value="monthly">Monthly Performance</button>

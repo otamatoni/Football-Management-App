@@ -11,7 +11,7 @@ public class Transfers {
     private int buyerId;
     private double amount;
     private String acqDate;
-    private float salary;
+    private double salary;
     private String startDate;
     private String endDate;
     
@@ -23,24 +23,8 @@ public class Transfers {
     private ArrayList<String> sellerNames = new ArrayList<>();
     private ArrayList<String> amountsFormatted = new ArrayList<>();
     private ArrayList<String> acqDates = new ArrayList<>();
-    
-    public static void main (String args[]){
-        
-             
-        System.out.println("hello");
-        Transfers t = new Transfers();
-        t.getPlayerData();
-        t.setPlayerId(9054);
-     t.setSellerId(8009);
-     t.setBuyerId(8001);
-     t.setAmount(100);
-     t.setAcqDate("2023-11-01");
-     t.setSalary(500);
-     t.setStartDate("2023-11-02");
-     t.setEndDate("2023-11-03");
-        
-        t.updateTables();
-    }
+    private ArrayList<Integer> sellerIds = new ArrayList<>();
+    private ArrayList<Boolean> isDeleteds = new ArrayList<>();
     
     private void clearData(){
             acqIds.clear();
@@ -51,6 +35,8 @@ public class Transfers {
             sellerNames.clear();
             amountsFormatted.clear();
             acqDates.clear();
+            sellerIds.clear();
+            isDeleteds.clear();
     }
     
     public int getTransferData(int flag){
@@ -66,9 +52,9 @@ public class Transfers {
             // 4. Prepare our INSERT Statement
             PreparedStatement pstmt;
             if (flag == 1)
-                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId;");
+                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate, t.isDeleted AS tisDeleted FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId;");
             else {
-                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId WHERE t.playerId=?;");
+                pstmt = conn.prepareStatement("SELECT t.transferId, p.profileId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName, FORMAT(t.amount, 2) AS amount, DATE_FORMAT(t.acquisitionDate, '%M %e, %Y') AS acquisitionDate, t.isDeleted AS tisDeleted FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON t.buyerId=buyer.clubId JOIN clubs seller ON t.sellerId=seller.clubId WHERE t.playerId=?;");
                 pstmt.setInt(1, playerId);
             }
             // 6. Execute the SQL Statement
@@ -83,6 +69,7 @@ public class Transfers {
                 sellerNames.add(rs.getString("sellerName"));
                 amountsFormatted.add(rs.getString("amount"));
                 acqDates.add(rs.getString("acquisitionDate"));
+                isDeleteds.add(rs.getBoolean("tisDeleted"));
             }
             rs.close();
             pstmt.close();
@@ -95,6 +82,36 @@ public class Transfers {
     }
     
     public int getPlayerData () {
+      try {
+          clearData();
+            // 1. Instantiate a connection variable
+            Connection conn;     
+            // 2. Connect to your DB
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // 3. Indicate a notice of successful connection
+            System.out.println("Connection Successful");
+            // 4. Prepare our INSERT Statement
+            PreparedStatement pstmt = conn.prepareStatement("SELECT profileId, CONCAT(firstName, \" \",lastName) AS name FROM profiles WHERE isDeleted != 1");
+            // 5. Supply the statement with values
+            // 6. Execute the SQL Statement
+            ResultSet rs = pstmt.executeQuery();   
+            
+            // 7. Get the results
+            while (rs.next()) {
+                profileIds.add(rs.getInt("profileId"));
+                playerNames.add(rs.getString("name"));
+            }
+            rs.close();
+            pstmt.close();
+            conn.close();
+            return 1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());  
+            return 0;
+        }           
+    }
+    
+    public int getAllPlayerData () {
       try {
           clearData();
             // 1. Instantiate a connection variable
@@ -124,7 +141,68 @@ public class Transfers {
         }           
     }
     
+    public int getSellerData(){
+        try {
+            clearData();
+            // 1. Instantiate a connection variable
+            Connection conn;     
+            // 2. Connect to your DB
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // 3. Indicate a notice of successful connection
+            System.out.println("Connection Successful");
+            // 4. Prepare our INSERT Statement
+            PreparedStatement pstmt = conn.prepareStatement("SELECT c.clubId, c.clubName FROM contracts cr JOIN clubs c ON c.clubId = cr.clubId WHERE playerId = ? AND c.isDeleted != 1 AND cr.isDeleted != 1 GROUP BY clubId, playerId");
+            pstmt.setInt(1, playerId);
+            // 5. Supply the statement with values
+            // 6. Execute the SQL Statement
+            ResultSet rs = pstmt.executeQuery();   
+            
+            // 7. Get the results
+            while (rs.next()) {
+                sellerIds.add(rs.getInt("clubId"));
+                sellerNames.add(rs.getString("clubName"));              
+            }
+            rs.close();
+            pstmt.close();
+            conn.close();
+            return 1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());  
+            return 0;
+        }   
+    }
+    
     public int getClubData(){
+      try {
+          clearData();
+            // 1. Instantiate a connection variable
+            Connection conn;     
+            // 2. Connect to your DB
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // 3. Indicate a notice of successful connection
+            System.out.println("Connection Successful");
+            // 4. Prepare our INSERT Statement
+            PreparedStatement pstmt = conn.prepareStatement("SELECT clubId, clubName FROM clubs WHERE isDeleted != 1");
+            // 5. Supply the statement with values
+            // 6. Execute the SQL Statement
+            ResultSet rs = pstmt.executeQuery();   
+            
+            // 7. Get the results
+            while (rs.next()) {
+                clubIds.add(rs.getInt("clubId"));
+                clubNames.add(rs.getString("clubName"));              
+            }
+            rs.close();
+            pstmt.close();
+            conn.close();
+            return 1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());  
+            return 0;
+        }     
+    }
+    
+    public int getAllClubData(){
       try {
           clearData();
             // 1. Instantiate a connection variable
@@ -166,26 +244,16 @@ public class Transfers {
             System.out.println("Connection Successful");
             // 4. Prepare our INSERT Statement
             
-            PreparedStatement pstmt = conn.prepareStatement("SELECT CASE WHEN ? IN (SELECT c.clubid FROM profiles p JOIN careers cr ON p.profileId = cr.playerId JOIN clubs c ON cr.clubId = c.clubId where p.profileid = ?) THEN 'True' ELSE 'False' END AS result;");
-            pstmt.setInt(1, sellerId);
-            pstmt.setInt(2, playerId);
-            
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()){
-                String result = rs.getString("result");
-                if (result.equals("False")) return 2;
-            }
-            
-            pstmt = conn.prepareStatement("SELECT MAX(transferId) AS latestId FROM transfers");
+            PreparedStatement pstmt = conn.prepareStatement("SELECT MAX(transferId) AS latestId FROM transfers");
             // 5. Supply the statement with values
             // 6. Execute the SQL Statement
-            rs = pstmt.executeQuery();   
+            ResultSet rs = pstmt.executeQuery();   
             // 7. Get the results
             int acqId = 0;
             if (rs.next()) {
                 acqId = rs.getInt("latestId")+1;
             }
-            pstmt = conn.prepareStatement("INSERT INTO transfers VALUES (?, ?, ?, ?, ?, ?)");                    
+            pstmt = conn.prepareStatement("INSERT INTO transfers VALUES (?, ?, ?, ?, ?, ?, 0)");                    
 
             // 5. Supply the statement with values
             pstmt.setInt(1, acqId);
@@ -206,13 +274,13 @@ public class Transfers {
             if (rs.next()){
                 contractId = rs.getInt("latestId")+1;
             }
-            pstmt = conn.prepareStatement("INSERT INTO contracts VALUES (?, ?, ?, ?, ?, ?)");            
+            pstmt = conn.prepareStatement("INSERT INTO contracts VALUES (?, ?, ?, ?, ?, ?, 0)");            
             pstmt.setInt(1, contractId );
             pstmt.setInt(2, playerId);
             pstmt.setInt(3, buyerId);
             pstmt.setString(4, startDate);
             pstmt.setString(5, endDate);
-            pstmt.setFloat(6, salary);
+            pstmt.setDouble(6, salary);
             pstmt.executeUpdate();
             
             // add to careers
@@ -319,8 +387,20 @@ public class Transfers {
         return acqId;
     }
     
+    public Integer getSellerIdAt(int i){
+        return sellerIds.get(i);
+    }
+    
+    public Integer getSellerLen(){
+        return sellerIds.size();
+    }
+    
     public Integer getPlayerId(){
         return playerId;
+    }
+    
+    public boolean getIsDeletedAt(int i){
+        return isDeleteds.get(i);
     }
     
     public void setPlayerId(int id){
@@ -343,7 +423,7 @@ public class Transfers {
         acqDate = d;
     }
     
-    public void setSalary(float sal){
+    public void setSalary(double sal){
         salary = sal;
     }
     

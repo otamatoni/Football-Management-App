@@ -14,12 +14,11 @@
     <body>
         <jsp:useBean id="T" class="footballApp.Transfers" scope="session"/>
         <% 
-            T.setPlayerId(Integer.parseInt(request.getParameter("pname")));
             T.setSellerId(Integer.parseInt(request.getParameter("sname")));
             T.setBuyerId(Integer.parseInt(request.getParameter("bname")));
             T.setAmount(Double.parseDouble(request.getParameter("amount")));
             T.setAcqDate(request.getParameter("acqdate"));
-            T.setSalary(Float.parseFloat(request.getParameter("salary")));
+            T.setSalary(Double.parseDouble(request.getParameter("salary")));
             T.setStartDate(request.getParameter("startdate"));
             T.setEndDate(request.getParameter("enddate"));
             

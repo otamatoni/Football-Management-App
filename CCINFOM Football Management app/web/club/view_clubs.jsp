@@ -29,7 +29,7 @@
                 <td><%=clubList.getHostCountryNameList().get(i)%></td>
             </tr>
             <%}%>
-            
+
         </table>
         <a href="../index.html"> <button>Back to Home Page</button> </a>
     </body>
