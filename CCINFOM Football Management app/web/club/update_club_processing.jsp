@@ -18,7 +18,7 @@
             int clubId = Integer.parseInt(request.getParameter("clubId"));
             String vNewClubName = request.getParameter("newClubName");
             String vNewHostCountry = request.getParameter("newHostCountry");
-            Boolean vNewIsActive = request.getParameter("newIsActive");
+            boolean vNewIsActive = Boolean.parseBoolean(request.getParameter("newIsActive"));
             clubTentative.setClubId(clubId);
             clubTentative.setClubName(vNewClubName);
             clubTentative.setHostCountry(vNewHostCountry);
@@ -33,6 +33,6 @@
         
         <%=status%> <br>
 
-        <a href="../index.html"> <button>Back to Home Page</button> </a>
+        <a href="index.html"> <button>Back to Home Page</button> </a>
     </body>
 </html>

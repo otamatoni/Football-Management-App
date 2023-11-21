@@ -95,7 +95,7 @@ public class Clubs {
                 this.clubId = rst.getInt("nextId");
             }
 
-            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry) VALUE (?, ?, ?, true)");
+            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry, isDeleted) VALUE (?, ?, ?, false)");
             ps.setInt(1, this.clubId);
             ps.setString(2, this.clubName);
             ps.setString(3, this.hostCountry);
@@ -118,7 +118,7 @@ public class Clubs {
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
             // System.out.println("Connection successful.");
             
-            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName, c.isActive FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode");
+            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName, c.isDeleted FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode");
             
             ResultSet rst = ps.executeQuery();
             
@@ -131,7 +131,7 @@ public class Clubs {
                 this.clubId = rst.getInt("clubId");
                 this.clubName = rst.getString("clubName");
                 this.hostCountryName = rst.getString("countryName");
-                this.isActive = rst.getBoolean("isActive");
+                this.isActive = rst.getBoolean("isDeleted");
                 
                 this.clubIdList.add(this.clubId);
                 this.clubNameList.add(this.clubName);
@@ -154,7 +154,7 @@ public class Clubs {
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
             // System.out.println("Connection successful.");
             
-            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName c.isActive FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode WHERE c.hostCountry = ?");
+            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, co.countryName, c.isDeleted FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode WHERE c.hostCountry = ?");
             ps.setString(1, countryCode);
             
             ResultSet rst = ps.executeQuery();
@@ -168,7 +168,7 @@ public class Clubs {
                 this.clubId = rst.getInt("clubId");
                 this.clubName = rst.getString("clubName");
                 this.hostCountryName = rst.getString("countryName");
-                this.isActive = rst.getBoolean("isActive");
+                this.isActive = rst.getBoolean("isDeleted");
                 
                 this.clubIdList.add(this.clubId);
                 this.clubNameList.add(this.clubName);
@@ -191,7 +191,7 @@ public class Clubs {
             conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
             // System.out.println("Connection successful.");
             
-            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, c.hostCountry, co.countryName c.isActive AS hostCountryName FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode WHERE c.clubId = ?");
+            PreparedStatement ps = conn.prepareStatement("SELECT c.clubId, c.clubName, c.hostCountry, co.countryName, c.isDeleted AS hostCountryName FROM clubs c JOIN countries co ON c.hostCountry = co.countryCode WHERE c.clubId = ?");
             ps.setInt(1, this.clubId);
             
             ResultSet rst = ps.executeQuery();
@@ -201,7 +201,7 @@ public class Clubs {
                 this.clubName = rst.getString("clubName");
                 this.hostCountry = rst.getString("hostCountry");
                 this.hostCountryName = rst.getString("hostCountryName");
-                this.isActive = rst.getBoolean("isActive");
+                this.isActive = rst.getBoolean("isDeleted");
             }
             
             ps.close();
@@ -222,7 +222,7 @@ public class Clubs {
             PreparedStatement ps;
             
 
-            ps = conn.prepareStatement("UPDATE clubs SET clubName = ?, hostCountry = ?, isActive = ? WHERE clubId = ?");
+            ps = conn.prepareStatement("UPDATE clubs SET clubName = ?, hostCountry = ?, isDeleted = ? WHERE clubId = ?");
             ps.setString(1, this.clubName);
             ps.setString(2, this.hostCountry);
             ps.setBoolean(3, this.isActive);
@@ -280,7 +280,10 @@ public class Clubs {
     
     public static void main (String[] args) {
         Clubs c = new Clubs();
-        c.setClubId(8021);
-        c.deleteClub();
+        c.getClubsDisplay();
+        for (int i = 0; i < c.getClubIdList().size(); i++)
+        {
+            System.out.println(c.getClubIdList().get(i));
+        }
     }
 }

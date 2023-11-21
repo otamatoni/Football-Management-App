@@ -18,7 +18,6 @@
             <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
-            
             Name of Club to Update: <select id="clubId" name="clubId" value="">
                 
                 
@@ -32,6 +31,6 @@
             </select><br>
             <input type="submit" value="Select" name="selectButton" />
         </form>
-            <a href="../index.html"> <button>Back to Home Page</button> </a>
+            <a href="index.html"> <button>Back to Home Page</button> </a>
     </body>
 </html>
