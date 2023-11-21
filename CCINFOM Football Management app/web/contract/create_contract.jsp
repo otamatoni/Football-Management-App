@@ -13,8 +13,8 @@
     </head>
     <body>
         <form action="create_contract_processing.jsp">
-            <jsp:useBean id="playerList" class="footballManagement.Profiles" scope="session" />
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="playerList" class="footballApp.Profiles" scope="session" />
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
             Player    : <select id="playerId" name="playerId" value="">
