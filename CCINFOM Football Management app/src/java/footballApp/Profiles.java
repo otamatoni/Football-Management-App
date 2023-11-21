@@ -10,7 +10,7 @@ package footballApp;
  * @author ccslearner
  */
 import java.sql.*;
-
+import java.util.*;
 
 public class Profiles {
     //Insert fields
@@ -19,10 +19,15 @@ public class Profiles {
     private String lastName;
     private java.sql.Date birthDate;
     private String nationality;
+    
+    private ArrayList<Integer> profileIdList = new ArrayList<>();
+    private ArrayList<String> firstNameList = new ArrayList<>();
+    private ArrayList<String> lastNameList = new ArrayList<>();
            
     public Profiles(){
         
     }
+    
     //Insert Constructors
     public Profiles(String firstName, String lastName, java.sql.Date birthDate, String nationality) {
         try{
@@ -32,6 +37,50 @@ public class Profiles {
             this.nationality = nationality;
         } catch (Exception e){
             System.out.println("ERROR");
+        }
+    }
+    
+    public ArrayList<Integer> getProfileIdList() {
+        return this.profileIdList;
+    }
+    
+    public ArrayList<String> getFirstNameList() {
+        return this.firstNameList;
+    }
+    
+    public ArrayList<String> getLastNameList() {
+        return this.lastNameList;
+    }
+    
+    public void getProfilesChoices () {
+        try {
+            Connection conn;
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
+            // System.out.println("Connection successful.");
+            
+            PreparedStatement ps = conn.prepareStatement("SELECT p.profileId, p.firstName, p.lastName FROM profiles p");
+            
+            ResultSet rst = ps.executeQuery();
+            
+            this.profileIdList.clear();
+            this.firstNameList.clear();
+            this.lastNameList.clear();
+            
+            while(rst.next()) {
+                this.profileId = rst.getInt("profileId");
+                this.firstName = rst.getString("firstName");
+                this.lastName = rst.getString("lastName");
+                
+                this.profileIdList.add(this.profileId);
+                this.firstNameList.add(this.firstName);
+                this.lastNameList.add(this.lastName);
+            }
+            
+            ps.close();
+            conn.close();
+        }
+        catch (Exception e) {
+            
         }
     }
     
@@ -91,7 +140,7 @@ public class Profiles {
         return profileId;
     }
 
-    public void setBirthDate(Date birthDate) {
+    public void setBirthDate(java.sql.Date birthDate) {
         this.birthDate = birthDate;
     }
 
@@ -108,7 +157,14 @@ public class Profiles {
     }
 
     
-    
+//    public static void main (String[] args) {
+//        Profiles p = new Profiles();
+//        p.getProfilesChoices();
+//        System.out.println("hi");
+//        for (int i = 0; i < p.getProfileIdList().size(); i++) {
+//            System.out.println(p.getProfileIdList().get(i));
+//        }
+//        
+//    }
     
 }
-
