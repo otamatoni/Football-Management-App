@@ -21,7 +21,7 @@
             String profiles_lastName = request.getParameter("prof_LN_reg");
             String birth_date = request.getParameter("prof_BD_reg");
             String country = request.getParameter("prof_nat_up");
-            
+            String isDeleted = request.getParameter("isDeleted");
              PreparedStatement pstmt = null;
    
         try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678")) {
@@ -30,14 +30,16 @@
             out.println("<h1>Invalid Information (Information is either incomplete or invalid)!</h1>");
             } else {
             
-                String sql = "UPDATE profiles SET firstName=?, lastName=?, birthdate=?, nationality=? WHERE profileId=?";
+                String sql = "UPDATE profiles SET firstName=?, lastName=?, birthdate=?, nationality=?, isDeleted=? WHERE profileId=?";
                 pstmt = conn.prepareStatement(sql);
 
                 pstmt.setString(1, profiles_firstName);
                 pstmt.setString(2, profiles_lastName);
                 pstmt.setString(3, birth_date);
                 pstmt.setString(4, country);
-                pstmt.setString(5, profile_ids);
+                pstmt.setString(5,isDeleted);
+                pstmt.setString(6, profile_ids);
+                
 
                 rowsAffected = pstmt.executeUpdate();
             }
