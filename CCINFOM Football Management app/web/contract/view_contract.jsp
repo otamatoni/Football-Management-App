@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.*, footballManagement.*, java.text.*"%>
+<%@page import="java.util.*, footballApp.*, java.text.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -17,7 +17,7 @@
         <form action="view_contract.jsp">
             
             
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
             
@@ -35,7 +35,7 @@
             <input type="submit" value="Select" name="selectButton" />
             
         </form>
-            <jsp:useBean id="contractList" class="footballManagement.Contracts" scope="session"/>
+            <jsp:useBean id="contractList" class="footballApp.Contracts" scope="session"/>
             <%  String temp = null;
             if (request.getParameter("clubId") == null) {}
             else if (request.getParameter("clubId").equals("")) {}
