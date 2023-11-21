@@ -39,7 +39,7 @@
                 <%}
                 %>
             </select><br>
-            New Club Status: <input type="checkbox" id="newIsActive" name="newIsActive" value="">
+            New Club Status : <input type="checkbox" id="newIsActive" name="newIsActive" <% if(newClub.getIsActive()) out.print("checked"); %>/>Delete<br>
             <input type="submit" value="Submit" name="submitButton" />
         </form>
           
