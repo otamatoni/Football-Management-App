@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package footballApp;
+package footballManagement;
 
 /**
  *
@@ -102,7 +102,7 @@ public class Profiles {
                 return 0;
             }
             
-            stmt = conn.prepareStatement("INSERT INTO profiles VALUE(?,?,?,?,?,0)");
+            stmt = conn.prepareStatement("INSERT INTO profiles VALUE(?,?,?,?,?)");
             stmt.setInt(1,this.profileId);
             stmt.setString(2,this.firstName);
             stmt.setString(3,this.lastName);

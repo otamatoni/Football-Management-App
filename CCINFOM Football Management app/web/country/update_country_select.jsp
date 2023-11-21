@@ -25,6 +25,6 @@
             </select><br>
             <input type="submit" value="Select" name="selectButton" />
         </form>
-            <a href="index.html"> <button>Back to Home Page</button> </a>
+            <a href="../index.html"> <button>Back to Home Page</button> </a>
     </body>
 </html>

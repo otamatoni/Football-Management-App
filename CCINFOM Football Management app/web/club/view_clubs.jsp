@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="view_clubs.jsp">
-            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
+            <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
             Name of Country to Filter For: <select id="countryCode" name="countryCode" value="">
                 <option value=""></option>
                 <%
@@ -26,7 +26,7 @@
             </select><br>
             <input type="submit" value="Select" name="selectButton" />
         </form>
-        <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
+        <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
         <%  String temp = null;
             if (!(request.getParameter("countryCode") == null || request.getParameter("countryCode").equals(""))) {
                 temp = request.getParameter("countryCode");

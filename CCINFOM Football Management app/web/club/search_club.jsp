@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="footballApp.*"%>
+<%@page import="footballManagement.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -16,8 +16,8 @@
         <form action="search_club.jsp">
             
             
-            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
-            <jsp:useBean id="c" class="footballApp.Clubs" scope="session"/>
+            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="c" class="footballManagement.Clubs" scope="session"/>
             
             
             
@@ -50,9 +50,6 @@
         
         <h1>Host Country</h1>
         <%=c.getHostCountryName()%> <br>
-
-        <h1>Status</h1>
-        <%=c.getIsActive()%> <br>
         
         <%}%>
             <a href="../index.html"> <button>Back to Home Page</button> </a>
