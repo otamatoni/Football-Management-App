@@ -11,7 +11,7 @@ public class Transfers {
     private int buyerId;
     private double amount;
     private String acqDate;
-    private float salary;
+    private double salary;
     private String startDate;
     private String endDate;
     
@@ -235,7 +235,7 @@ public class Transfers {
             pstmt.setInt(3, buyerId);
             pstmt.setString(4, startDate);
             pstmt.setString(5, endDate);
-            pstmt.setFloat(6, salary);
+            pstmt.setDouble(6, salary);
             pstmt.executeUpdate();
             
             // add to careers
@@ -374,7 +374,7 @@ public class Transfers {
         acqDate = d;
     }
     
-    public void setSalary(float sal){
+    public void setSalary(double sal){
         salary = sal;
     }
     
