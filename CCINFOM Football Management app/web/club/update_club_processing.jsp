@@ -18,9 +18,11 @@
             int clubId = Integer.parseInt(request.getParameter("clubId"));
             String vNewClubName = request.getParameter("newClubName");
             String vNewHostCountry = request.getParameter("newHostCountry");
+            Boolean vNewIsActive = request.getParameter("newIsActive");
             clubTentative.setClubId(clubId);
             clubTentative.setClubName(vNewClubName);
             clubTentative.setHostCountry(vNewHostCountry);
+            clubTentative.setIsActive(vNewIsActive);
             
             String status = clubTentative.updateClub();
             
