@@ -10,6 +10,22 @@
 <!DOCTYPE html>
 <html>
     <head>
+        
+        <script>
+            function validateForm() {
+                var buyer = document.forms["updateTransferForm"]["bname"].value;
+                var seller = document.forms["updateTransferForm"]["sname"].value;
+             
+
+              if (buyer == seller){
+                  alert("Buyer must not be the same as the seller");
+                  return false;
+              }
+              
+         
+            }
+        </script>
+        
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Update Transfer</title>
     </head>
@@ -34,8 +50,8 @@
                 <h3> Previous Values </h3>
                 Transfer ID: <%=rs.getInt("transferId")%><br>
                 Player ID: <%=rs.getInt("playerId")%><br>
-                Buyer ID: <%=rs.getInt("buyerId")%><br>
                 Seller ID: <%=rs.getInt("sellerId")%><br>
+                Buyer ID: <%=rs.getInt("buyerId")%><br>
                 Amount: <%=rs.getDouble("amount")%><br>
                 Acquisition Date: <%=rs.getString("acquisitionDate")%><br><br>
 

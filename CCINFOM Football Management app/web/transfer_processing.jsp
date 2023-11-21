@@ -14,7 +14,6 @@
     <body>
         <jsp:useBean id="T" class="footballApp.Transfers" scope="session"/>
         <% 
-            T.setPlayerId(Integer.parseInt(request.getParameter("pname")));
             T.setSellerId(Integer.parseInt(request.getParameter("sname")));
             T.setBuyerId(Integer.parseInt(request.getParameter("bname")));
             T.setAmount(Double.parseDouble(request.getParameter("amount")));
