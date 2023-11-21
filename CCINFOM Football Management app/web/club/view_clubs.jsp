@@ -12,20 +12,6 @@
         <title>View Clubs</title>
     </head>
     <body>
-        <form action="view_clubs.jsp">
-            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
-            Name of Country to Filter For: <select id="countryCode" name="countryCode" value="">
-                <option value=""></option>
-                <%
-                    countryList.getCountries();
-                    for (int i = 0; i < countryList.getCountryCodeList().size(); i++) {
-                %>
-                <option value="<%=countryList.getCountryCodeList().get(i)%>"><%=countryList.getCountryNameList().get(i)%></option>
-                <%}
-                %>
-            </select><br>
-            <input type="submit" value="Select" name="selectButton" />
-        </form>
         <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
         <table border="1" cellpadding="5" cellspacing="3">
             <tr>

@@ -22,7 +22,7 @@
             // Establish connection
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
 
-            String deleteQuery = "DELETE FROM transfers WHERE transferId = ?";
+            String deleteQuery = "UPDATE transfers SET isDeleted=1 WHERE transferId=?";
             PreparedStatement pstmt = conn.prepareStatement(deleteQuery);
             pstmt.setInt(1, acqIdToDelete);
             pstmt.executeUpdate();

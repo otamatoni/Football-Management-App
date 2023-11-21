@@ -64,8 +64,8 @@ public class Clubs {
     }
 
     public ArrayList<Boolean> getIsActiveList() {
-       return isActiveList;
-    }
+        return isActiveList;
+     }
     
     public void setClubId (int clubId) {
         this.clubId = clubId;
@@ -95,10 +95,11 @@ public class Clubs {
                 this.clubId = rst.getInt("nextId");
             }
 
-            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry, isDeleted) VALUE (?, ?, ?, false)");
+            ps = conn.prepareStatement("INSERT INTO clubs (clubId, clubName, hostCountry, isDeleted) VALUE (?, ?, ?, ?)");
             ps.setInt(1, this.clubId);
             ps.setString(2, this.clubName);
             ps.setString(3, this.hostCountry);
+            ps.setBoolean(4, false);
 
             ps.executeUpdate();
 
@@ -229,7 +230,7 @@ public class Clubs {
             ps.setInt(4, this.clubId);
 
             ps.executeUpdate();
- 
+
             ps.close();
             conn.close();
             return "Update Club Success!";

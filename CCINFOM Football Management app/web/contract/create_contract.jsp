@@ -13,8 +13,8 @@
     </head>
     <body>
         <form action="create_contract_processing.jsp">
-            <jsp:useBean id="playerList" class="footballManagement.Profiles" scope="session" />
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="playerList" class="footballApp.Profiles" scope="session" />
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
             Player    : <select id="playerId" name="playerId" value="">
@@ -39,11 +39,11 @@
                 %>
             </select><br>
             
-            Start Date: <input type="date" id="startDate" name="startDate"/><br>
+            Date Start: <input type="date" id="dateStart" name="dateStart"/><br>
             
-            End Date  : <input type="date" id="endDate" name="endDate"/><br>
+            Date End  : <input type="date" id="dateEnd" name="dateEnd"/><br>
             
-            Salary    : <input type="" id="salary" name="salary" value="" min="0" step="0.01"/><br>
+            Salary    : <input type="numeric" id="salary" name="salary" value="" min="0" step="0.01"/><br>
             
             <input type="submit" value="Submit" name="submitButton" />
         </form>

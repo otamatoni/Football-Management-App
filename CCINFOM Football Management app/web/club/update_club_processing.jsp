@@ -22,7 +22,6 @@
             clubTentative.setClubId(clubId);
             clubTentative.setClubName(vNewClubName);
             clubTentative.setHostCountry(vNewHostCountry);
-            clubTentative.setIsActive(vNewIsActive);
             
             String status = clubTentative.updateClub();
             

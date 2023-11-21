@@ -37,7 +37,7 @@
             <label for="pname">Player name: </label>
             <select id="pname" name="pname">
             <%
-                T.getPlayerData();
+                T.getAllPlayerData();
                 for (int i = 0; i < T.getProfileLen(); i++){
             %>
             <option value="<%=T.getProfileIdAt(i)%>"> <%=T.getProfileIdAt(i)%> <%=T.getPlayerNameAt(i)%> </option>
@@ -49,7 +49,7 @@
             <label for="sname">Seller name: </label>
             <select id="sname" name="sname">
             <%
-                T.getClubData();
+                T.getAllClubData();
                 for (int i = 0; i < T.getClubLen(); i++){
             %>
             <option value="<%=T.getClubIdAt(i)%>"> <%=T.getClubIdAt(i)%> <%=T.getClubNameAt(i)%> </option>
@@ -61,7 +61,7 @@
             <label for="bname">Buyer name: </label>        
             <select id="bname" name="bname">
             <%
-                T.getClubData();
+                T.getAllClubData();
                 for (int i = 0; i < T.getClubLen(); i++){
             %>
             <option value="<%=T.getClubIdAt(i)%>"> <%=T.getClubIdAt(i)%> <%=T.getClubNameAt(i)%> </option>

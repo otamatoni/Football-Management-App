@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="update_country.jsp">
-            <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
+            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
             Name of Country to Update: <select id="countryCode" name="countryCode" value="">
                 <%
                     countryList.getCountries();
@@ -25,6 +25,6 @@
             </select><br>
             <input type="submit" value="Select" name="selectButton" />
         </form>
-            <a href="index.html"> <button>Back to Home Page</button> </a>
+            <a href="../index.html"> <button>Back to Home Page</button> </a>
     </body>
 </html>
