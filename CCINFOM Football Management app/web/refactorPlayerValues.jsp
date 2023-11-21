@@ -47,7 +47,12 @@
             %>
         
         </select><br><br><br>
-            
+            <label> 
+                <input type = "radio" name = "isDeleted" value = "1"> Deleted
+            </label>
+            <label> 
+                <input type = "radio" name = "isDeleted" value = "0" checked="checked"> Undeleted
+            </label><br>
             <input type ="submit" value ="Submit">
             <a href = "index.html"><button type="button">Back</button></a>
         </form>
