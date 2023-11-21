@@ -15,7 +15,7 @@
    </head>
    <body>
       <h2>Player Performance Report</h2>
-      <form action="player_performance.jsp" method="post">
+      <form action="report1.jsp" method="post">
           
           
           <select id = "playerId" name = "playerId">
