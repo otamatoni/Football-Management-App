@@ -14,7 +14,7 @@
     <body>
         <form action="create_club_processing.jsp">
             Club Name   : <input type="text" id="clubName" name="clubName" value="" maxlength="100"/> <br>
-            <jsp:useBean id="countryList" class="footballManagement.Countries" scope="session"/>
+            <jsp:useBean id="countryList" class="footballApp.Countries" scope="session"/>
             Host Country: <select id="hostCountry" name="hostCountry" value="">
                 <option value=""></option>
                 <%

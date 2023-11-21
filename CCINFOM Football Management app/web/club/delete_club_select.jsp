@@ -15,7 +15,7 @@
         <form action="delete_club_processing.jsp">
             
             
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
             
             
             

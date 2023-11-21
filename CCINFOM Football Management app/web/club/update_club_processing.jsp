@@ -12,7 +12,7 @@
         <title>Update Club Processing</title>
     </head>
     <body>
-        <jsp:useBean id="clubTentative" class="footballManagement.Clubs" scope="session"/>
+        <jsp:useBean id="clubTentative" class="footballApp.Clubs" scope="session"/>
         <%
             // Receive values
             int clubId = Integer.parseInt(request.getParameter("clubId"));

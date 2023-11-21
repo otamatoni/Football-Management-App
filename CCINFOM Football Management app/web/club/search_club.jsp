@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="footballManagement.*"%>
+<%@page import="footballApp.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -16,8 +16,8 @@
         <form action="search_club.jsp">
             
             
-            <jsp:useBean id="clubList" class="footballManagement.Clubs" scope="session"/>
-            <jsp:useBean id="c" class="footballManagement.Clubs" scope="session"/>
+            <jsp:useBean id="clubList" class="footballApp.Clubs" scope="session"/>
+            <jsp:useBean id="c" class="footballApp.Clubs" scope="session"/>
             
             
             
