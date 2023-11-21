@@ -13,7 +13,7 @@
         <title>Update Contract Processing</title>
     </head>
     <body>
-        <jsp:useBean id="contractTentative" class="footballManagement.Contracts" scope="session"/>
+        <jsp:useBean id="contractTentative" class="footballApp.Contracts" scope="session"/>
         <%
             SimpleDateFormat dateFormat = new SimpleDateFormat("YYYY-MM-dd");
             // Receive values
