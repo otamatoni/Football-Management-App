@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.*, footballManagement.*, java.text.*"%>
+<%@page import="java.util.*, footballApp.*, java.text.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -13,7 +13,7 @@
         <title>Delete Contract Verification</title>
     </head>
     <body>
-        <jsp:useBean id="contract" class="footballManagement.Contracts" scope="session"/>
+        <jsp:useBean id="contract" class="footballApp.Contracts" scope="session"/>
         <%  SimpleDateFormat df = new SimpleDateFormat("MMMM dd, yyyy");
             contract.setContractId(Integer.parseInt(request.getParameter("contractId")));
             contract.getContract();
