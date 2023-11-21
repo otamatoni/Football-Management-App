@@ -25,7 +25,7 @@
             // Establish connection
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
 
-            String insertQuery = "INSERT INTO transfers VALUES (?, ?, ?, ?, ?, ?)";
+            String insertQuery = "INSERT INTO transfers VALUES (?, ?, ?, ?, ?, ?, 0)";
             PreparedStatement pstmt = conn.prepareStatement(insertQuery);
             pstmt.setInt(1, acqId);
             pstmt.setInt(2, pId);

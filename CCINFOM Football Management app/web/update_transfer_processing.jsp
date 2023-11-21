@@ -22,18 +22,21 @@
             int bId = Integer.parseInt(request.getParameter("bname"));
             double amnt = Double.parseDouble(request.getParameter("amount"));
             String acqdate = request.getParameter("acqdate");
+            boolean isDel = Boolean.parseBoolean(request.getParameter("isDel"));
+            
         try {
             // Establish connection
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
 
-            String query = "UPDATE transfers SET playerId=?, buyerId=?, sellerId=?, amount=?, acquisitionDate=? WHERE transferId=?";
+            String query = "UPDATE transfers SET playerId=?, buyerId=?, sellerId=?, amount=?, acquisitionDate=?, isDeleted=? WHERE transferId=?";
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setInt(1, pId);
             pstmt.setInt(2, bId);
             pstmt.setInt(3, sId);
             pstmt.setDouble(4, amnt);
             pstmt.setString(5, acqdate);
-            pstmt.setInt(6, acqId);
+            pstmt.setBoolean(6, isDel);
+            pstmt.setInt(7, acqId);
 
             pstmt.executeUpdate();
             pstmt.close();
