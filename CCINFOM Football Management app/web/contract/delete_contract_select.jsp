@@ -13,7 +13,7 @@
     </head>
     <body>
         <form action="delete_contract_verification.jsp">
-            <jsp:useBean id="contractList" class="footballManagement.Contracts" scope="session"/>
+            <jsp:useBean id="contractList" class="footballApp.Contracts" scope="session"/>
             ID of Contract to Delete: <select id="contractId" name="contractId" value="">
                 <%
                     contractList.getContractIds();
