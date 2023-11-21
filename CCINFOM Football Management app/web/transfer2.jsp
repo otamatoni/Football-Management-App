@@ -67,7 +67,7 @@
             </select><br>
                       
             <label for="amount">Amount for transaction: </label>
-            <input type="number" id="amount" name="amount" min="0" required><br>
+            <input type="number" id="amount" name="amount" min="0" step="0.01" required><br>
             
             <label for="acqdate">Acquisition date: </label>
             <input type="date" id="acqdate" name="acqdate" required> <br>
