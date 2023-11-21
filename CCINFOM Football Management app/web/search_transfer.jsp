@@ -24,7 +24,7 @@ table, th, td {
             <select id="pname" name="pname">
                 <option value=""> All </option> 
             <%
-                T.getPlayerData();
+                T.getAllPlayerData();
                 for (int i = 0; i < T.getProfileLen(); i++){
             %>
             <option value="<%=T.getProfileIdAt(i)%>"> <%=T.getProfileIdAt(i)%> <%=T.getPlayerNameAt(i)%> </option>
@@ -48,6 +48,8 @@ table, th, td {
               <th>Seller Club Name</th>
               <th>Amount</th>
               <th>Acquisition Date</th>
+              <th>Is Deleted</th>
+
             </tr>       <%
                 if (request.getParameter("pname").isEmpty()){
                     T.getTransferData(1);
@@ -65,6 +67,8 @@ table, th, td {
                     <td> <%=T.getSellerNameAt(i)%> </td>
                     <td> <%=T.getAmountFormattedAt(i)%> </td>
                     <td> <%=T.getAcqDateAt(i)%> </td>
+                    <td> <%=T.getIsDeletedAt(i)%> </td>
+
               </tr>
                         <%
                     }

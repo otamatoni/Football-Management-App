@@ -25,7 +25,7 @@
                     Class.forName("com.mysql.jdbc.Driver");
                     Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/dbfootball?useTimezone=true&serverTimezone=UTC&user=root&password=12345678");
                     Statement st = con.createStatement();
-                    String q = "SELECT t.transferId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON buyer.clubId=t.buyerId JOIN clubs seller ON seller.clubId=t.sellerId";
+                    String q = "SELECT t.transferId, CONCAT(p.firstName, \" \", p.lastName) AS name, buyer.clubName AS buyerName, seller.clubName AS sellerName FROM transfers t JOIN profiles p ON p.profileId=t.playerId JOIN clubs buyer ON buyer.clubId=t.buyerId JOIN clubs seller ON seller.clubId=t.sellerId WHERE t.isDeleted != 1";
                     ResultSet rs = st.executeQuery(q);
                     
                     

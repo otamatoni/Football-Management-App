@@ -34,7 +34,7 @@
                         String pname = rs.getString("name");
                         String sellerName = rs.getString("sellerName");
                         String buyerName = rs.getString("buyerName");
-
+                        
                         String concatenatedString = "["+acqId + "] " + pname + " (from " + sellerName + " to " + buyerName + ")";
                         %>
                         <option value = "<%=acqId%>"><%=concatenatedString%></option>
