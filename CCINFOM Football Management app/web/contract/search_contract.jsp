@@ -5,7 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@page import="java.util.*, footballManagement.*, java.text.*"%>
+<%@page import="java.util.*, footballApp.*, java.text.*"%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -13,8 +13,8 @@
         <title>Select Contract To Search</title>
     </head>
     <body>
-            <jsp:useBean id="contractList" class="footballManagement.Contracts" scope="session"/>
-            <jsp:useBean id="contract" class="footballManagement.Contracts" scope="session"/>
+            <jsp:useBean id="contractList" class="footballApp.Contracts" scope="session"/>
+            <jsp:useBean id="contract" class="footballApp.Contracts" scope="session"/>
         <form action="search_contract.jsp">
             ID of Contract to Display: <select id="contractId" name="contractId" value="">
                 <%
